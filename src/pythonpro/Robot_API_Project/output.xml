@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-11-27T22:49:46.975204" rpa="false" schemaversion="5">
+<suite id="s1" name="Test 2" source="C:\PythonProject\src\pythonpro\Robot_API_Project\tests\test_2.robot">
+<kw name="Create API Session" owner="equipment_keyword" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-11-27T22:49:47.171843" level="INFO">Creating Session using : alias=Equipment_API, url=http://127.0.0.1:5010, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>Equipment_API</arg>
+<arg>${Base_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-11-27T22:49:47.171843" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-11-27T22:49:47.171843" elapsed="0.000000"/>
+</kw>
+<test id="s1-t1" name="TC1_GETAll" line="7">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Test1 Started</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.171843" elapsed="0.000000"/>
+</kw>
+<kw name="Get All Equipment" owner="equipment_keyword">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-11-27T22:49:47.186607" level="INFO">GET Request : url=http://127.0.0.1:5010/api/equipment 
+ path_url=/api/equipment 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-11-27T22:49:47.186607" level="INFO">GET Response : url=http://127.0.0.1:5010/api/equipment 
+ status=200, reason=OK 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Fri, 27 Nov 2026 09:49:47 GMT', 'Content-Type': 'application/json', 'Content-Length': '227', 'Connection': 'close'} 
+ body=[{"id":101,"name":"Flight control unit","status":"Operational","type":"FCU"},{"id":102,"name":"Navigation System","status":"Operational","type":"NS"},{"id":103,"name":"Navigation System1","status":"Operational1","type":"NS1"}]
+ 
+ </msg>
+<msg time="2026-11-27T22:49:47.186607" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Equipment_API</arg>
+<arg>/api/equipment</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.179081" elapsed="0.007526"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-11-27T22:49:47.186607" elapsed="0.000000"/>
+</return>
+<msg time="2026-11-27T22:49:47.187606" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>200</arg>
+<status status="PASS" start="2026-11-27T22:49:47.171843" elapsed="0.015763"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-11-27T22:49:47.188606" level="INFO">${data} = [{'id': 101, 'name': 'Flight control unit', 'status': 'Operational', 'type': 'FCU'}, {'id': 102, 'name': 'Navigation System', 'status': 'Operational', 'type': 'NS'}, {'id': 103, 'name': 'Navigation Sy...</msg>
+<var>${data}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.187606" elapsed="0.001000"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-11-27T22:49:47.189606" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.188606" elapsed="0.001000"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-11-27T22:49:47.190606" level="INFO">Length is 3.</msg>
+<arg>${data}</arg>
+<arg>3</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.189606" elapsed="0.001000"/>
+</kw>
+<status status="PASS" start="2026-11-27T22:49:47.171843" elapsed="0.018763"/>
+</test>
+<test id="s1-t2" name="TC1_GETBYID" line="13">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Test2 Started</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.192609" elapsed="0.001001"/>
+</kw>
+<kw name="Get Equipment by id" owner="equipment_keyword">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-11-27T22:49:47.199613" level="INFO">GET Request : url=http://127.0.0.1:5010/api/equipment/103 
+ path_url=/api/equipment/103 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-11-27T22:49:47.199613" level="INFO">GET Response : url=http://127.0.0.1:5010/api/equipment/103 
+ status=200, reason=OK 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Fri, 27 Nov 2026 09:49:47 GMT', 'Content-Type': 'application/json', 'Content-Length': '76', 'Connection': 'close'} 
+ body={"id":103,"name":"Navigation System1","status":"Operational1","type":"NS1"}
+ 
+ </msg>
+<msg time="2026-11-27T22:49:47.199613" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Equipment_API</arg>
+<arg>/api/equipment/${equipment_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.194613" elapsed="0.005000"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-11-27T22:49:47.199613" elapsed="0.000000"/>
+</return>
+<msg time="2026-11-27T22:49:47.199613" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>103</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-11-27T22:49:47.194613" elapsed="0.005000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-11-27T22:49:47.201608" level="INFO">${data} = {'id': 103, 'name': 'Navigation System1', 'status': 'Operational1', 'type': 'NS1'}</msg>
+<var>${data}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.201452" elapsed="0.000156"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-11-27T22:49:47.202610" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.201608" elapsed="0.001002"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-11-27T22:49:47.203621" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${data}[id]</arg>
+<arg>103</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-11-27T22:49:47.202610" elapsed="0.001011"/>
+</kw>
+<status status="PASS" start="2026-11-27T22:49:47.191608" elapsed="0.012013"/>
+</test>
+<status status="PASS" start="2026-11-27T22:49:46.975204" elapsed="0.229404"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test 2" id="s1" pass="2" fail="0" skip="0">Test 2</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-11-27T19:26:36.465142" rpa="false" schemaversion="5">
+<suite id="s1" name="Get Equipment" source="C:\PythonProject\src\pythonpro\robot_API_Project\get_equipment.robot">
+<test id="s1-t1" name="TC001_Test Get ALL Equipment" line="8">
+<kw name="Create Session">
+<msg time="2026-11-27T19:26:36.535323" level="FAIL">No keyword with name 'Create Session' found.</msg>
+<arg>Equipment_API</arg>
+<arg>${BASE_URL}</arg>
+<status status="FAIL" start="2026-11-27T19:26:36.535323" elapsed="0.000423">No keyword with name 'Create Session' found.</status>
+</kw>
+<kw name="GET On Session">
+<var>${response}</var>
+<arg>Equipment_API</arg>
+<arg>/api/equipment</arg>
+<status status="NOT RUN" start="2026-11-27T19:26:36.535746" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2026-11-27T19:26:36.535746" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.json()}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-11-27T19:26:36.536516" elapsed="0.000000"/>
+</kw>
+<status status="FAIL" start="2026-11-27T19:26:36.533321" elapsed="0.003195">No keyword with name 'Create Session' found.</status>
+</test>
+<test id="s1-t2" name="TC002_Test Get ALL Equipment" line="13">
+<kw name="Create Session">
+<msg time="2026-11-27T19:26:36.538323" level="FAIL">No keyword with name 'Create Session' found.</msg>
+<arg>Equipment_API</arg>
+<arg>${BASE_URL}</arg>
+<status status="FAIL" start="2026-11-27T19:26:36.538323" elapsed="0.000000">No keyword with name 'Create Session' found.</status>
+</kw>
+<kw name="GET On Session">
+<var>${response}</var>
+<arg>Equipment_API</arg>
+<arg>/api/equipment/101</arg>
+<status status="NOT RUN" start="2026-11-27T19:26:36.538323" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2026-11-27T19:26:36.538323" elapsed="0.000000"/>
+</kw>
+<kw name="${data}-">
+<arg>Set variable</arg>
+<arg>${response.json()}</arg>
+<status status="NOT RUN" start="2026-11-27T19:26:36.539324" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${data}[id]</arg>
+<arg>101</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2026-11-27T19:26:36.539324" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As String">
+<arg>${data}[name]</arg>
+<arg>Flight Control Unit</arg>
+<status status="NOT RUN" start="2026-11-27T19:26:36.539324" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As String">
+<arg>${data}[type]</arg>
+<arg>FCU</arg>
+<status status="NOT RUN" start="2026-11-27T19:26:36.539324" elapsed="0.000995"/>
+</kw>
+<kw name="Should Be Equal As String">
+<arg>${data}[status]</arg>
+<arg>Operational</arg>
+<status status="NOT RUN" start="2026-11-27T19:26:36.540319" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>All Equipment Details: ${data}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-11-27T19:26:36.541319" elapsed="0.000000"/>
+</kw>
+<status status="FAIL" start="2026-11-27T19:26:36.537319" elapsed="0.004000">No keyword with name 'Create Session' found.</status>
+</test>
+<status status="FAIL" start="2026-11-27T19:26:36.467023" elapsed="0.075296"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Get Equipment" id="s1" pass="0" fail="2" skip="0">Get Equipment</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-11-27T19:26:36.532318" level="ERROR">Error in file 'C:\PythonProject\src\pythonpro\robot_API_Project\get_equipment.robot' on line 2: Importing library 'RequestsLibrary' failed: ModuleNotFoundError: No module named 'RequestsLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  C:\Program Files\Python312\Scripts\robot.exe
+  C:\Program Files\Python312\python312.zip
+  C:\Program Files\Python312\DLLs
+  C:\Program Files\Python312\Lib
+  C:\Program Files\Python312
+  C:\Program Files\Python312\Lib\site-packages</msg>
+</errors>
+</robot>

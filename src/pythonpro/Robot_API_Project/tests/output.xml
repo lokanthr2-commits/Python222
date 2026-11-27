@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-11-28T00:11:39.016328" rpa="false" schemaversion="5">
+<suite id="s1" name="Login" source="C:\PythonProject\src\pythonpro\Robot_API_Project\tests\login.robot">
+<test id="s1-t1" name="Verify Login Functionality" line="9">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-11-28T00:11:39.525908" level="INFO">Opening browser 'Chrome' to base url 'https://www.amazon.com/'.</msg>
+<arg>${url}</arg>
+<arg>${browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-11-28T00:11:39.525908" elapsed="4.636860"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-11-28T00:11:44.162768" elapsed="0.027001"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-11-28T00:11:54.190922" level="INFO">Slept 10 seconds.</msg>
+<arg>10s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-11-28T00:11:44.189769" elapsed="10.001153"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-11-28T00:11:54.191923" level="INFO">Typing text 'Laptop' into text field 'id=twotabsearchtextbox'.</msg>
+<arg>id=twotabsearchtextbox</arg>
+<arg>Laptop</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-11-28T00:11:54.190922" elapsed="0.124356"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-11-28T00:12:04.316633" level="INFO">Slept 10 seconds.</msg>
+<arg>10s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-11-28T00:11:54.315278" elapsed="10.001355"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-11-28T00:12:04.317638" level="INFO">Clicking element 'id=nav-search-submit-button'.</msg>
+<arg>id=nav-search-submit-button</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-11-28T00:12:04.317638" elapsed="2.065165"/>
+</kw>
+<status status="PASS" start="2026-11-28T00:11:39.525908" elapsed="26.856895"/>
+</test>
+<status status="PASS" start="2026-11-28T00:11:39.017355" elapsed="27.366449"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Login" id="s1" pass="1" fail="0" skip="0">Login</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
