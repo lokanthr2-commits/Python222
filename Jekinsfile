@@ -34,7 +34,7 @@ pipeline{
  
     steps{
  
-      bat ***start "FlaskApp" /B python app.py***
+      bat ***start 'FlaskApp' /B python app.py***
   }
 }
  
@@ -44,3 +44,4 @@ statge('Excute API Test'){
       }
     }
   }
+}
