@@ -1,45 +1,65 @@
-pipeline{
-  agent any
-  environment{
-    APP_URL= 'http://127.0.0.1.1:5010'
-  }
-  stages{
-    stage('Checkout'){
-      steps{
-        echo 'Fetching Project from Github'
-        checkout scm
-      }
+pipeline {
+    agent any
+
+    environment {
+        APP_URL = 'http://127.0.0.1:5010'
     }
-    stage('Install Dependecies'){
-      steps{
-        bat 'python -m pip install -r requirements.txt'
-      }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Fetching Project from GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat '''
+                    cd /d "%WORKSPACE%"
+                    python -m pip install -r Requirements.txt
+                    python -m pip install robotframework
+                    python -m pip install robotframework-requests
+                '''
+            }
+        }
+
+        stage('Start Flask Application') {
+            steps {
+                bat '''
+                    cd /d "%WORKSPACE%\\Automation\\simulator"
+
+                    start "FlaskApp" /B python New_app.py
+
+                    timeout /t 10 /nobreak
+                '''
+            }
+        }
+
+        stage('Execute API Test') {
+            steps {
+                bat '''
+                    cd /d "%WORKSPACE%\\Robot_API_Project\\tests"
+
+                    python -m robot --outputdir Results test_2.robot
+                '''
+            }
+        }
     }
-    stage('Start Flask Appliaction'){
-      steps{
-        bat '''
-          cd /d "%WORKSPACE%\\Automation\\simulator"
-        start "FlaskApp" /B python New_app.py
-        '''
-      }
-    }
- 
-    stage('Execute API test'){
-      steps{
-        bat '''
-         cd /d "%WORKSPACE%\\Robot_API_Project\\tests"
-        python -m robot test_2.robot'''
-      }
-      }
-  }
-      post {
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'Robot_API_Project/tests/Results/**',
+                             allowEmptyArchive: true
+        }
+
         success {
             echo 'Pipeline executed successfully!'
         }
- 
+
         failure {
             echo 'Pipeline execution failed!'
         }
     }
 }
-has context menu
