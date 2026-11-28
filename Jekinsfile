@@ -9,18 +9,85 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Fetching Project from GitHub'
+                echo 'Fetching project from GitHub'
                 checkout scm
+            }
+        }
+
+        stage('Find Project Files') {
+            steps {
+                bat '''
+                    @echo off
+                    cd /d "%WORKSPACE%"
+
+                    echo Searching for New_app.py...
+                    set "FLASK_FILE="
+
+                    for /f "delims=" %%F in ('dir /s /b New_app.py 2^>nul') do (
+                        if not defined FLASK_FILE set "FLASK_FILE=%%F"
+                    )
+
+                    if not defined FLASK_FILE (
+                        echo ERROR: New_app.py not found!
+                        exit /b 1
+                    )
+
+                    echo Flask file: %FLASK_FILE%
+
+                    echo Searching for test_2.robot...
+                    set "ROBOT_FILE="
+
+                    for /f "delims=" %%F in ('dir /s /b test_2.robot 2^>nul') do (
+                        if not defined ROBOT_FILE set "ROBOT_FILE=%%F"
+                    )
+
+                    if not defined ROBOT_FILE (
+                        echo ERROR: test_2.robot not found!
+                        exit /b 1
+                    )
+
+                    echo Robot file: %ROBOT_FILE%
+
+                    echo Searching for requirements.txt...
+                    set "REQ_FILE="
+
+                    for /f "delims=" %%F in ('dir /s /b requirements.txt 2^>nul') do (
+                        if not defined REQ_FILE set "REQ_FILE=%%F"
+                    )
+
+                    if not defined REQ_FILE (
+                        for /f "delims=" %%F in ('dir /s /b Requirements.txt 2^>nul') do (
+                            if not defined REQ_FILE set "REQ_FILE=%%F"
+                        )
+                    )
+
+                    if not defined REQ_FILE (
+                        echo ERROR: Requirements.txt not found!
+                        exit /b 1
+                    )
+
+                    echo Requirements file: %REQ_FILE%
+                '''
             }
         }
 
         stage('Install Dependencies') {
             steps {
                 bat '''
-                    cd /d "%WORKSPACE%"
-                    python -m pip install -r Requirements.txt
-                    python -m pip install robotframework
-                    python -m pip install robotframework-requests
+                    @echo off
+
+                    python --version
+                    python -m pip install --upgrade pip
+                    python -m pip install -r "%WORKSPACE%\\Requirements.txt"
+
+                    if errorlevel 1 (
+                        echo Dependency installation failed.
+                        exit /b 1
+                    )
+
+                    python -m pip install robotframework robotframework-requests
+
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
@@ -28,21 +95,59 @@ pipeline {
         stage('Start Flask Application') {
             steps {
                 bat '''
-                    cd /d "%WORKSPACE%\\Automation\\simulator"
+                    @echo off
 
-                    start "FlaskApp" /B python New_app.py
+                    set "FLASK_FILE="
+                    for /f "delims=" %%F in ('dir /s /b New_app.py 2^>nul') do (
+                        if not defined FLASK_FILE set "FLASK_FILE=%%F"
+                    )
 
-                    timeout /t 10 /nobreak
+                    if not defined FLASK_FILE exit /b 1
+
+                    for %%I in ("%FLASK_FILE%") do set "FLASK_DIR=%%~dpI"
+
+                    echo Starting Flask from:
+                    echo %FLASK_DIR%
+
+                    cd /d "%FLASK_DIR%"
+
+                    start "FlaskApp" /B python "%FLASK_FILE%" > "%WORKSPACE%\\flask.log" 2>&1
+
+                    echo Waiting for Flask on port 5010...
+
+                    powershell -NoProfile -Command "$ready=$false; for($i=0;$i -lt 30;$i++){ $c=New-Object Net.Sockets.TcpClient; try{$c.Connect('127.0.0.1',5010);$ready=$true;$c.Close();break}catch{Start-Sleep -Seconds 2} }; if(-not $ready){Write-Error 'Flask did not start on port 5010';exit 1}"
+
+                    if errorlevel 1 (
+                        echo Flask startup failed. Check flask.log:
+                        type "%WORKSPACE%\\flask.log"
+                        exit /b 1
+                    )
+
+                    echo Flask application is responding.
                 '''
             }
         }
 
-        stage('Execute API Test') {
+        stage('Execute API Tests') {
             steps {
                 bat '''
-                    cd /d "%WORKSPACE%\\Robot_API_Project\\tests"
+                    @echo off
 
-                    python -m robot --outputdir Results test_2.robot
+                    set "ROBOT_FILE="
+                    for /f "delims=" %%F in ('dir /s /b test_2.robot 2^>nul') do (
+                        if not defined ROBOT_FILE set "ROBOT_FILE=%%F"
+                    )
+
+                    if not defined ROBOT_FILE exit /b 1
+
+                    cd /d "%WORKSPACE%"
+
+                    python -m robot --outputdir RobotResults "%ROBOT_FILE%"
+
+                    if errorlevel 1 (
+                        echo Robot Framework tests failed.
+                        exit /b 1
+                    )
                 '''
             }
         }
@@ -50,16 +155,18 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'Robot_API_Project/tests/Results/**',
+            archiveArtifacts artifacts: 'RobotResults/**,flask.log',
                              allowEmptyArchive: true
+
+            echo 'Jenkins pipeline completed.'
         }
 
         success {
-            echo 'Pipeline executed successfully!'
+            echo 'All stages completed successfully!'
         }
 
         failure {
-            echo 'Pipeline execution failed!'
+            echo 'Pipeline failed. Check the Console Output and flask.log.'
         }
     }
 }
